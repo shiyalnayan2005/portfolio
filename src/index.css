@@ -417,12 +417,13 @@ body { overflow-x: hidden; }
   .about-promise { padding: 24px; }
   .about-process, .about-band, .about-hobbies-row { margin-top: 48px; }
   .about-process { text-align: left; }
-  .process-steps { grid-template-columns: 1fr; gap: 26px; padding-left: 4px; }
-  .process-steps::before { left: 29px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--purple) 0 8px, transparent 8px 16px); }
-  .process-steps li { display: grid; grid-template-columns: 60px 1fr; column-gap: 18px; padding: 0; align-items: start; }
-  .process-steps p { margin: 0; }
-  .process-num { grid-row: span 2; margin-bottom: 0; }
-  .process-steps h4 { font-size: 19px; align-self: end; }
+  .process-steps { grid-template-columns: 1fr; gap: 26px; padding-left: 0; }
+  .process-steps::before { display: none; }
+  .process-steps li { display: grid; grid-template-columns: 44px 1fr; grid-template-rows: 44px auto; column-gap: 16px; padding: 0; align-items: start; }
+  .process-steps li:not(:last-child)::after { content: ''; position: absolute; left: 21px; top: 50px; bottom: -20px; width: 2px; background: repeating-linear-gradient(180deg, var(--purple) 0 6px, transparent 6px 12px); opacity: .45; }
+  .process-steps p { margin: 0; grid-column: 2; }
+  .process-num { width: 44px; height: 44px; font-size: 16px; margin-bottom: 0; }
+  .process-steps h4 { font-size: 19px; margin: 0; align-self: center; }
   .about-band { grid-template-columns: 1fr; border-radius: 22px; }
   .band-side { padding: 24px 20px; border-right: 0; border-bottom: 1px solid var(--line); }
   .band-apps { grid-template-columns: repeat(2, 1fr); padding: 20px; gap: 10px; }
