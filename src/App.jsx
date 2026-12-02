@@ -24,6 +24,9 @@ const icons = {
   arrow: <><path d="M7 17 17 7M7 7h10v10" /></>,
   right: <><path d="M5 12h14M12 5l7 7-7 7" /></>,
   up: <><path d="M12 19V5M5 12l7-7 7 7" /></>,
+  calendar: <><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M8 3v4M16 3v4M3.5 10h17" /></>,
+  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  grad: <><path d="m2 9 10-5 10 5-10 5L2 9Z" /><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6" /></>,
   down: <><path d="M12 5v14M19 12l-7 7-7-7" /></>,
   sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></>,
   moon: <><path d="M20.8 13A8.5 8.5 0 0 1 11 3.2 8.5 8.5 0 1 0 20.8 13Z" /></>,
@@ -133,11 +136,27 @@ function AppIcon({ app }) {
   return <span className="band-app-icon" style={failed ? { background: app.color, color: '#fff' } : undefined}>{failed ? app.name[0] : <img src={`https://www.google.com/s2/favicons?domain=${app.domain}&sz=128`} alt="" width="30" height="30" loading="lazy" onError={() => setFailed(true)} />}</span>;
 }
 
+const skillLogos = {
+  Liquid: 'liquid', 'Shopify CLI': 'shopify', 'Metafields & metaobjects': 'shopify', 'Shopify Admin API': 'shopify', 'Shopify Functions': 'shopify',
+  JavaScript: 'javascript', HTML: 'html5', CSS: 'css', 'Tailwind CSS': 'tailwindcss',
+  Swiper: 'swiper', Slick: null,
+  React: 'react', 'React Router': 'reactrouter', 'Node.js': 'nodedotjs', 'Express.js': 'express',
+};
+const monoLogos = ['express'];
+
+function SkillLogo({ name }) {
+  const slug = skillLogos[name];
+  const [failed, setFailed] = useState(false);
+  if (slug === 'liquid') return <svg className="skill-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4a8fd8" d="M12 2.5c-.3 0-.5.1-.7.4C9.6 5.3 5.5 11 5.5 14.8a6.5 6.5 0 0 0 13 0C18.5 11 14.4 5.3 12.7 2.9c-.2-.3-.4-.4-.7-.4Z" /><path fill="#fff" opacity=".55" d="M9.2 14.2c.4 0 .7.3.7.7a2.4 2.4 0 0 0 2.4 2.4c.4 0 .7.3.7.7s-.3.7-.7.7a3.8 3.8 0 0 1-3.8-3.8c0-.4.3-.7.7-.7Z" /></svg>;
+  if (!slug || failed) return <span className="skill-logo skill-logo-letter" aria-hidden="true">{name[0]}</span>;
+  return <img className={monoLogos.includes(slug) ? 'skill-logo skill-logo-mono' : 'skill-logo'} src={`https://cdn.simpleicons.org/${slug}`} alt="" width="16" height="16" loading="lazy" onError={() => setFailed(true)} />;
+}
+
 const skillGroups = [
   { title: 'Shopify', level: 'Daily work', icon: 'bag', note: 'Custom themes, sections and store features built with Shopify CLI.', items: ['Liquid', 'Shopify CLI', 'Metafields & metaobjects', 'Shopify Admin API', 'Shopify Functions'] },
   { title: 'Frontend', level: 'Daily work', icon: 'code', note: 'Turning designs into responsive, animated storefront layouts.', items: ['JavaScript', 'HTML', 'CSS', 'Tailwind CSS'] },
   { title: 'Sliders', level: 'Comfortable', icon: 'layers', note: 'Swiper is my go-to; I started out with Slick.', items: ['Swiper', 'Slick'] },
-  { title: 'Basic knowledge', level: 'Learning', icon: 'sparkle', note: 'Used for custom apps, tools and side projects.', items: ['React', 'React Router', 'Node.js', 'Express.js'] },
+  { title: 'Knowledge', level: 'Learning', icon: 'sparkle', note: 'Used for custom apps, tools and side projects.', items: ['React', 'React Router', 'Node.js', 'Express.js'] },
 ];
 
 function useReveal() {
@@ -323,8 +342,8 @@ function App() {
               <p>At <b>Biterscode</b> since December 2024, I build scalable storefronts and custom sections with simple, understandable settings. I chose frontend because I love painting and drawing, so new layouts and animations are the part I enjoy most.</p>
               <a className="about-linkedin" href="https://www.linkedin.com/in/nayanshiyal2005/" target="_blank" rel="noreferrer"><Icon name="linkedin" size={18} /> Connect on LinkedIn <Icon name="external" size={15} /></a>
             </div>
-            <div className="about-stat bento-stat bento-stat-lime" data-reveal><strong>{experience.years >= 1 ? experience.years : experience.totalMonths}<span>{experience.years >= 1 ? (experience.years === 1 ? 'yr' : 'yrs') : 'mos'}</span></strong><small>Shopify Developer at Biterscode</small></div>
-            <div className="about-stat bento-stat" data-reveal style={{ '--reveal-delay': '80ms' }}><strong>73.55<span>%</span></strong><small>BCA, First Class with Distinction</small></div>
+            <div className="about-stat bento-stat bento-stat-lime" data-reveal><span className="stat-icon"><Icon name="clock" size={20} /></span><strong>{experience.years >= 1 ? experience.years : experience.totalMonths}<span>{experience.years >= 1 ? (experience.years === 1 ? 'yr' : 'yrs') : 'mos'}</span></strong><small>Shopify Developer at Biterscode</small></div>
+            <div className="about-stat bento-stat" data-reveal style={{ '--reveal-delay': '80ms' }}><span className="stat-icon"><Icon name="grad" size={20} /></span><strong>73.55<span>%</span></strong><small>BCA, First Class with Distinction</small></div>
             <blockquote className="about-promise bento-promise" data-reveal>
               <span className="about-promise-icon"><Icon name="heart" size={22} /></span>
               <strong>Perfect work, not fast partial work.</strong>
@@ -361,7 +380,7 @@ function App() {
 
           <div className="about-hobbies-row" data-reveal>
             <div className="hobbies-intro"><span className="eyebrow"><span className="eyebrow-dot" />OUTSIDE THE EDITOR</span><p>When I'm not building storefronts.</p></div>
-            <ul className="hobbies-list">{[['🎨', 'Painting & drawing'], ['🎬', 'Anime & movies'], ['🌿', 'Exploring nature'], ['🎮', 'Games with kids'], ['🌾', 'Farming', 'Someday']].map(([emoji, label, tag]) => <li key={label}><span className="hobby-emoji" aria-hidden="true">{emoji}</span><span className="hobby-label">{label}</span>{tag && <span className="hobby-tag">{tag}</span>}</li>)}</ul>
+            <ul className="hobbies-list">{[['🎨', 'Painting & drawing'], ['🎬', 'Anime & movies'], ['🌿', 'Exploring nature'], ['🎮', 'Games with kids'], ['🌾', 'Farming']].map(([emoji, label]) => <li key={label}><span className="hobby-emoji" aria-hidden="true">{emoji}</span><span className="hobby-label">{label}</span></li>)}</ul>
           </div>
         </section>
 
@@ -369,7 +388,7 @@ function App() {
           <div className="section-wrap">
             <SectionHeading eyebrow="WHAT I BRING TO THE TABLE" title={<>My kind of <span className="heading-muted">toolkit.</span></>} description="A practical set of tools for building flexible Shopify storefronts and expressive frontend interfaces." />
             <div className="skills-grid">
-              {skillGroups.map((group, index) => <article className="skill-card" data-reveal key={group.title} style={{ '--reveal-delay': `${index * 80}ms` }}><div className="skill-card-top"><span className="skill-card-icon"><Icon name={group.icon} size={20} /></span><div><h3>{group.title}</h3><span className={group.level === 'Daily work' ? 'skill-level skill-level-core' : 'skill-level'}>{group.level}</span></div></div><p className="skill-note">{group.note}</p><div className="tag-list">{group.items.map((item) => <span className="skill-tag" key={item}>{item}</span>)}</div></article>)}
+              {skillGroups.map((group, index) => <article className="skill-card" data-reveal key={group.title} style={{ '--reveal-delay': `${index * 80}ms` }}><div className="skill-card-top"><span className="skill-card-icon"><Icon name={group.icon} size={20} /></span><div><h3>{group.title}</h3><span className={group.level === 'Daily work' ? 'skill-level skill-level-core' : 'skill-level'}>{group.level}</span></div></div><p className="skill-note">{group.note}</p><div className="tag-list">{group.items.map((item) => <span className="skill-tag skill-tag-logo" key={item}><SkillLogo name={item} />{item}</span>)}</div></article>)}
             </div>
             <div className="integration-note" data-reveal><div className="integration-symbol"><Icon name="sparkle" size={21} /></div><p><strong>AI is part of my workflow, not a substitute for thinking.</strong> I use AI tools with clear references, detailed instructions and careful review to explore ideas and accelerate implementation.</p></div>
           </div>
@@ -397,7 +416,7 @@ function App() {
               <div className="journey-card-head">
                 <span className="journey-icon"><Icon name="bag" size={22} /></span>
                 <div><span className="journey-kind">EXPERIENCE</span><h3>Biterscode</h3></div>
-                <span className="journey-total">{experience.label}</span>
+                <span className="journey-total"><Icon name="calendar" size={15} />{experience.label}</span>
               </div>
               <ol className="role-list">
                 <li className="role role-current">
@@ -424,7 +443,7 @@ function App() {
               <div className="edu-score">
                 <div className="edu-score-main"><strong>73.55<span>%</span></strong><small>Overall score</small></div>
                 <div className="edu-facts">
-                  <span><b>1,677</b> / 2,280 marks</span>
+                  
                   <span><b>Grade A+</b></span>
                   <span><b>First Class</b> with Distinction</span>
                 </div>
