@@ -5,5 +5,5 @@ import react from '@vitejs/plugin-react';
 // https://github.com/shiyalnayan2005/shiyalnayan2005.github.io
 export default defineConfig({
   plugins: [react()],
-  base: '/nayan-portfolio/',
+  base: '/portfolio',
 });
